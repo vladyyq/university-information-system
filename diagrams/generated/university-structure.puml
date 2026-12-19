@@ -1,0 +1,58 @@
+@startuml
+title Структура: Университет
+skinparam shadowing false
+object "Университет : University" as u
+object "Иванов И.И. : ResearchAssociate" as e1001 {
+  ssNo = 1001
+  email = ivanov@uni.ru
+  fieldOfStudy = Информатика
+}
+object "Петрова А.А. : AdministrativeEmployee" as e1002 {
+  ssNo = 1002
+  email = petrova@uni.ru
+}
+object "Сидоров П.П. : Lecturer" as e1003 {
+  ssNo = 1003
+  email = sidorov@uni.ru
+  fieldOfStudy = Базы данных
+}
+object "Смирнова Е.В. : ResearchAssociate" as e1004 {
+  ssNo = 1004
+  email = smirnova@uni.ru
+  fieldOfStudy = Искусственный интеллект
+}
+object "Факультет компьютерных наук : Faculty" as f0
+object "Кафедра программирования : Institute" as i0_0 {
+  address = ул. Университетская, 1
+}
+object "Кафедра информационных систем : Institute" as i0_1 {
+  address = ул. Университетская, 2
+}
+object "Проектирование информационных систем : Course" as c101 {
+  id = 101
+  hours = 4.0
+}
+object "Базы данных : Course" as c102 {
+  id = 102
+  hours = 2.0
+}
+object "Цифровой университет : Project" as p0 {
+  start = 2026-01-01
+  end = 2026-12-31
+  state = ACTIVE
+}
+u o-- e1002
+u *-- f0
+f0 --> e1001 : dean
+f0 *-- i0_0
+i0_0 o-- e1001
+i0_0 o-- e1003
+f0 *-- i0_1
+i0_1 o-- e1003
+i0_1 o-- e1004
+e1003 --> c101 : teaches
+e1003 --> c102 : teaches
+e1001 --> p0 : 120 ч.
+e1003 --> p0 : 80 ч.
+e1004 --> p0 : 60 ч.
+@enduml

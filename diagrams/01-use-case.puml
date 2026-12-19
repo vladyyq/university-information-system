@@ -1,0 +1,47 @@
+@startuml 01-use-case
+title Диаграмма прецедентов — Университетская информационная система
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+
+actor "Сотрудник\n(Employee)" as Emp
+actor "Административный\nсотрудник" as Adm
+actor "Научный сотрудник\n(ResearchAssociate)" as Res
+actor "Преподаватель\n(Lecturer)" as Lec
+
+Adm -up-|> Emp
+Res -up-|> Emp
+Lec -up-|> Res
+
+rectangle "Университетская информационная система" {
+  usecase "Принять сотрудника" as UC1
+  usecase "Указать область\nисследований" as UC1a
+  usecase "Создать факультет" as UC2
+  usecase "Назначить декана" as UC2a
+  usecase "Создать кафедру" as UC3
+  usecase "Прикрепить научного сотрудника\nк кафедре" as UC4
+  usecase "Создать проект" as UC5
+  usecase "Изменить состояние проекта" as UC6
+  usecase "Вовлечь сотрудника в проект\n(указать часы)" as UC7
+  usecase "Создать курс и назначить\nпреподавателя" as UC8
+  usecase "Просмотреть отчёт\nпо университету" as UC9
+  usecase "Экспортировать структуру\nв PlantUML (.puml)" as UC10
+  usecase "Построить диаграмму (PNG)\nиз .puml" as UC11
+}
+
+Adm --> UC1
+Adm --> UC2
+Adm --> UC3
+Adm --> UC4
+Adm --> UC5
+Adm --> UC6
+Adm --> UC7
+Adm --> UC8
+Emp --> UC9
+Emp --> UC10
+Emp --> UC11
+
+UC2 .> UC2a : <<include>>
+UC1a .> UC1 : <<extend>>
+UC11 .> UC10 : <<extend>>
+@enduml

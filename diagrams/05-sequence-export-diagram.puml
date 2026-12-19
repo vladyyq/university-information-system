@@ -1,0 +1,33 @@
+@startuml 05-sequence-export-diagram
+title Диаграмма последовательностей — «Экспортировать структуру в PlantUML» и «Построить диаграмму из .puml»
+skinparam shadowing false
+actor "Сотрудник" as A
+participant "Main" as M
+participant ":PumlExporter" as X
+participant ":University" as U
+participant ":DiagramRenderer" as R
+
+A -> M : пункт 11
+M -> X ** : «create» PumlExporter()
+M -> X : save(uni, file)
+activate X
+X -> X : toPuml(uni)
+X -> U : getFaculties(), getEmployees(), getCourses(), getProjects()
+U --> X : списки объектов
+X --> M : file (.puml)
+deactivate X
+M --> A : «Диаграмма сохранена»
+A -> M : пункт 12
+M -> R ** : «create» DiagramRenderer()
+M -> R : render(puml)
+activate R
+R -> R : isAvailable()
+alt plantuml.jar найден
+  R --> M : png
+  M --> A : «PNG построен»
+else jar не найден
+  R --> M : IOException
+  M --> A : «Ошибка: не найден lib/plantuml.jar»
+end
+deactivate R
+@enduml

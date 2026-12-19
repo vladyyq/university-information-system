@@ -1,0 +1,20 @@
+@startuml 04-state-project
+title Диаграмма состояний — Project (прецедент «Изменить состояние проекта»)
+skinparam shadowing false
+[*] --> PLANNED : new Project(name, start, end)
+PLANNED --> ACTIVE : activate()
+ACTIVE --> COMPLETED : complete()
+PLANNED --> CANCELLED : cancel()
+ACTIVE --> CANCELLED : cancel()
+COMPLETED --> [*]
+CANCELLED --> [*]
+
+PLANNED : isOpen() = true
+ACTIVE : isOpen() = true
+COMPLETED : isOpen() = false
+CANCELLED : isOpen() = false
+note right of ACTIVE
+  participateIn(project, hours)
+  допустим в PLANNED и ACTIVE
+end note
+@enduml

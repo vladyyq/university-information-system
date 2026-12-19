@@ -1,0 +1,31 @@
+@startuml 03-sequence-assign-to-project
+title Диаграмма последовательностей — прецедент «Вовлечь сотрудника в проект»
+skinparam shadowing false
+actor "Административный\nсотрудник" as A
+participant "Main" as M
+participant ":University" as U
+participant "r : ResearchAssociate" as R
+participant "p : Project" as P
+participant ":Participation" as PA
+
+A -> M : выбрать пункт 7, ввести ssNo, проект, часы
+M -> U : findEmployee(ssNo)
+U --> M : r
+M -> U : findProject(name)
+U --> M : p
+M -> R : participateIn(p, hours)
+activate R
+R -> P : isOpen()
+P --> R : open
+alt open = true (PLANNED / ACTIVE)
+  R -> PA ** : «create» Participation(r, p, hours)
+  R -> R : participations.add(pa)
+  R -> P : addParticipation(pa)
+  R --> M : pa
+  M --> A : «Создано участие: r -> p (hours ч.)»
+else open = false (COMPLETED / CANCELLED)
+  R --> M : IllegalStateException
+  M --> A : «Ошибка: проект закрыт для участия»
+end
+deactivate R
+@enduml

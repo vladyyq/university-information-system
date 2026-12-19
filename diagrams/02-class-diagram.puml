@@ -1,0 +1,123 @@
+@startuml 02-class-diagram
+title Диаграмма классов — Университетская информационная система
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+hide empty members
+
+class University {
+  - name : String
+  + addFaculty(name : String, dean : Employee) : Faculty
+  + hire(e : Employee) : Employee
+  + addProject(p : Project) : Project
+  + addCourse(c : Course) : Course
+  + findFaculty(name : String) : Faculty
+  + findInstitute(name : String) : Institute
+  + findEmployee(ssNo : int) : Employee
+  + findProject(name : String) : Project
+  + findCourse(id : int) : Course
+  + employeeCount() : int
+  + report() : String
+}
+
+class Faculty {
+  - name : String
+  + addInstitute(name : String, address : String) : Institute
+  + findInstitute(name : String) : Institute
+  + getDean() : Employee
+  + setDean(dean : Employee)
+}
+
+class Institute {
+  - name : String
+  - address : String
+  ~ addResearcher(r : ResearchAssociate)
+}
+
+abstract class Employee {
+  - ssNo : int
+  - name : String
+  - email : String
+  - {static} counter : int
+  + {static} getCounter() : int
+}
+
+class AdministrativeEmployee
+class ResearchAssociate {
+  - fieldOfStudy : String
+  + attachToInstitute(i : Institute)
+  + participateIn(p : Project, hours : int) : Participation
+  + totalProjectHours() : int
+}
+class Lecturer {
+  + teach(c : Course)
+  + weeklyHours() : float
+}
+
+class Course {
+  - id : int
+  - name : String
+  - hours : float
+  ~ addLecturer(l : Lecturer)
+}
+
+class Project {
+  - name : String
+  - start : LocalDate
+  - end : LocalDate
+  - state : ProjectState
+  + isOpen() : boolean
+  + activate()
+  + complete()
+  + cancel()
+  ~ addParticipation(p : Participation)
+  + totalHours() : int
+}
+
+class Participation {
+  - hours : int
+}
+
+class PumlExporter {
+  + toPuml(uni : University) : String
+  + save(uni : University, file : Path) : Path
+}
+
+class DiagramRenderer {
+  {static} + DEFAULT_JAR : Path
+  - jar : Path
+  + isAvailable() : boolean
+  + render(puml : Path, png : Path) : Path
+  + render(puml : Path) : Path
+}
+
+class Main {
+  {static} - uni : University
+  {static} + main(args : String[])
+}
+
+enum ProjectState {
+  PLANNED
+  ACTIVE
+  COMPLETED
+  CANCELLED
+}
+
+University "1" *-- "1..*" Faculty : состоит из
+Faculty "1" *-- "1..*" Institute : разделён на
+Employee "1 +dean" -- "0..1" Faculty : leads >
+University "1" o-- "0..*" Employee : работают
+Employee <|-- AdministrativeEmployee
+Employee <|-- ResearchAssociate
+ResearchAssociate <|-- Lecturer
+ResearchAssociate "1..*" -o "1..*" Institute : прикреплён к
+ResearchAssociate "1..*" -- "0..*" Project
+(ResearchAssociate, Project) .. Participation
+Lecturer "1..*" -- "1..*" Course : teaches >
+Project --> ProjectState
+University "1" o-- "0..*" Project
+University "1" o-- "0..*" Course
+Main ..> University : uses
+Main ..> PumlExporter : uses
+Main ..> DiagramRenderer : uses
+PumlExporter ..> University : reads
+@enduml
